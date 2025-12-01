@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的作品集 | My Portfolio</title>
+    <style>
+        /* --- CSS 样式部分 --- */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --accent-color: #0057ff; /* 鼠标悬停的高亮色 */
+            --gap: 40px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        /* 顶部导航 */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 60px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            color: var(--text-color);
+        }
+
+        nav a {
+            margin-left: 30px;
+            text-decoration: none;
+            color: #888;
+            transition: color 0.3s;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* 主体内容区 */
+        main {
+            padding: 20px 60px 100px;
+        }
+
+        /* 简单的简介区域 */
+        .intro {
+            max-width: 600px;
+            margin-bottom: 60px;
+            font-size: 28px;
+            line-height: 1.4;
+            font-weight: 300;
+        }
+
+        /* 图片网格布局 (CSS Grid) */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--gap);
+        }
+
+        .project-card {
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        /* 图片样式：使用 placeholder 图片代替 */
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+            aspect-ratio: 4/3; /* 保持图片比例 */
+            background-color: #f0f0f0;
+        }
+
+        /* 悬停效果 */
+        .project-card:hover img {
+            transform: scale(1.03);
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .project-card:hover .overlay {
+            opacity: 1;
+        }
+
+        /* 底部 */
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 12px;
+            color: #999;
+            border-top: 1px solid #eee;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            header { padding: 20px 30px; }
+            main { padding: 20px 30px; }
+            .intro { font-size: 20px; }
+            .gallery { grid-template-columns: 1fr; } /* 手机上一行一个 */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部导航 -->
+    <header>
+        <a href="#" class="logo">NAME.</a>
+        <nav>
+            <a href="#">Work</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 自我介绍 -->
+        <div class="intro">
+            你好，我是设计师。<br>
+            专注创造极简、直观的数字体验。
+        </div>
+
+        <!-- 作品展示网格 -->
+        <div class="gallery">
+            <!-- 项目 1 -->
+            <div class="project-card">
+                <!-- 这里使用的是自动生成的占位图，你可以换成自己的图片链接 -->
+                <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Project 1">
+                <div class="overlay">品牌设计</div>
+            </div>
+            
+            <!-- 项目 2 -->
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Project 2">
+                <div class="overlay">室内摄影</div>
+            </div>
+
+            <!-- 项目 3 -->
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Project 3">
+                <div class="overlay">抽象艺术</div>
+            </div>
+
+            <!-- 项目 4 -->
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Project 4">
+                <div class="overlay">产品渲染</div>
+            </div>
+            
+             <!-- 项目 5 -->
+             <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Project 5">
+                <div class="overlay">UI 界面</div>
+            </div>
+            
+             <!-- 项目 6 -->
+             <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Project 6">
+                <div class="overlay">排版设计</div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2024 My Portfolio. Built with AI.
+    </footer>
+
+    <script>
+        // --- JS 部分 ---
+        // 这里只是简单的打印，后续可以加点击图片放大的功能
+        console.log("网站已加载完毕！");
+        
+        // 简单的交互：点击图片弹出提示
+        const cards = document.querySelectorAll('.project-card');
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                // 实际使用时，这里通常会跳转到详情页
+                console.log('Clicked a project');
+            });
+        });
+    </script>
+</body>
+</html>
